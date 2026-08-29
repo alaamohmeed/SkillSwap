@@ -1,0 +1,6 @@
+# Environment & IDE
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db

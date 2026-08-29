@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 56" width="100%" height="100%">
+  <defs>
+    <!-- Brand Gradients -->
+    <linearGradient id="logoGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="logoGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <filter id="logoGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#4F46E5" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Icon Mark Container -->
+  <g transform="translate(6, 6)" filter="url(#logoGlow)">
+    <rect width="44" height="44" rx="12" fill="#0F172A"/>
+    
+    <!-- Seamless Interlocking Arrows (Give & Take) -->
+    <!-- Top Arc (Indigo) -->
+    <path d="M14 20 C14 15, 20 12, 28 12 L31 12 M27 9 L32 12 L27 15" 
+          stroke="url(#logoGrad1)" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    
+    <!-- Bottom Arc (Emerald) -->
+    <path d="M30 24 C30 29, 24 32, 16 32 L13 32 M17 35 L12 32 L17 29" 
+          stroke="url(#logoGrad2)" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    
+    <!-- Central Connection Node -->
+    <circle cx="22" cy="22" r="2.5" fill="#F8FAFC"/>
+  </g>
+
+  <!-- Typography -->
+  <text x="60" y="36" font-family="'Sora', 'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="22" fill="#0F172A" letter-spacing="-0.5">
+    Skill<tspan fill="url(#textGrad)">Swap</tspan>
+  </text>
+</svg>
