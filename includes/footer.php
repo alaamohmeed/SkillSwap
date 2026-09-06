@@ -67,7 +67,7 @@ $is_ar = (get_current_lang() === 'ar');
           <?= $is_ar ? 'تحديد موعد للتعلم مع الزميل:' : 'Set up a time to connect and learn with:' ?> <strong id="sessionPartnerName" style="color: var(--color-ink);"></strong>
         </p>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div class="grid-2-cols-responsive">
           <div class="form-group">
             <label class="form-label"><?= $is_ar ? 'تاريخ الجلسة' : 'Session Date' ?></label>
             <input type="date" name="session_date" id="sessionDate" class="form-control" required>
@@ -114,12 +114,15 @@ $is_ar = (get_current_lang() === 'ar');
           <?= $is_ar ? 'كيف كانت تجربة التعلم مع الزميل:' : 'How was your learning experience with:' ?> <strong id="ratingPartnerName" style="color: var(--color-ink);"></strong>
         </p>
 
-        <div style="display: flex; justify-content: center; gap: 8px; margin-bottom: 20px;">
+        <div class="star-picker-group" id="starPickerGroup" dir="ltr" style="display: inline-flex; justify-content: center; gap: 8px; margin-bottom: 6px;">
           <?php for ($i = 1; $i <= 5; $i++): ?>
-            <button type="button" class="star-picker-btn active" onclick="setStarRating(<?= $i ?>)" style="background: none; border: none; cursor: pointer; color: #F59E0B; font-size: 2.2rem; padding: 4px;">
+            <button type="button" class="star-picker-btn active" data-star="<?= $i ?>" onclick="setStarRating(<?= $i ?>)" onmouseenter="previewStarRating(<?= $i ?>)" onmouseleave="resetStarPreview()">
               ★
             </button>
           <?php endfor; ?>
+        </div>
+        <div id="ratingLabel" style="font-size: 0.95rem; font-weight: 700; color: #F59E0B; margin-bottom: 18px; font-family: var(--font-mono);">
+          5 / 5 ★
         </div>
 
         <div class="form-group" style="text-align: <?= $is_ar ? 'right' : 'left' ?>;">

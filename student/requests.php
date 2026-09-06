@@ -86,11 +86,6 @@ require_once __DIR__ . '/../includes/header.php';
         <h1 class="page-title"><?= __('nav_swap_requests') ?></h1>
       </div>
       <div class="topbar-right">
-        <!-- Language Switcher in App Topbar -->
-        <a href="?lang=<?= ($is_ar ? 'en' : 'ar') ?>" class="lang-switcher-btn">
-          🌐 <?= ($is_ar ? 'English 🇬🇧' : 'العربية 🇸🇦') ?>
-        </a>
-
         <a href="<?= base_url('student/dashboard.php') ?>" class="btn btn-primary btn-sm">
           + <?= $is_ar ? 'بحث عن شريك' : 'New Swap Match' ?>
         </a>
@@ -151,7 +146,7 @@ require_once __DIR__ . '/../includes/header.php';
                   </div>
 
                   <!-- Exchange Details Box -->
-                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: var(--color-bg-subtle); padding: 16px 20px; border-radius: var(--radius-md); margin: 18px 0; border: 1px solid var(--color-border);">
+                  <div class="grid-2-cols-responsive" style="background: var(--color-bg-subtle); padding: 16px 20px; border-radius: var(--radius-md); margin: 18px 0; border: 1px solid var(--color-border);">
                     <div>
                       <span style="font-size: 0.75rem; text-transform: uppercase; font-family: var(--font-mono); color: var(--color-teal); font-weight: 800; display: block; margin-bottom: 4px;">
                         <?= $is_ar ? 'سيقوم بتعليمك:' : 'They will teach you:' ?>
@@ -246,7 +241,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </div>
                   </div>
 
-                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: var(--color-bg-subtle); padding: 16px 20px; border-radius: var(--radius-md); margin: 18px 0; border: 1px solid var(--color-border);">
+                  <div class="grid-2-cols-responsive" style="background: var(--color-bg-subtle); padding: 16px 20px; border-radius: var(--radius-md); margin: 18px 0; border: 1px solid var(--color-border);">
                     <div>
                       <span style="font-size: 0.75rem; text-transform: uppercase; font-family: var(--font-mono); color: var(--color-teal); font-weight: 800; display: block; margin-bottom: 4px;">
                         <?= $is_ar ? 'عرضت تعليمه:' : 'You offered to teach:' ?>

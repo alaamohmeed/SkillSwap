@@ -13,9 +13,9 @@ $stats = get_platform_stats($pdo);
 $categories = get_all_categories($pdo);
 $recent_skills = $pdo->query("SELECT s.*, (SELECT COUNT(*) FROM user_skills_offered WHERE skill_id = s.id) as count FROM skills s ORDER BY count DESC LIMIT 8")->fetchAll();
 $testimonials = $pdo->query("SELECT r.*, u.full_name, u.major, u.university, u.profile_image 
-                             FROM ratings r 
-                             JOIN users u ON r.rated_by_id = u.id 
-                             ORDER BY r.created_at DESC LIMIT 3")->fetchAll();
+                            FROM ratings r 
+                            JOIN users u ON r.rated_by_id = u.id 
+                            ORDER BY r.created_at DESC LIMIT 3")->fetchAll();
 
 require_once __DIR__ . '/includes/header.php';
 ?>
@@ -40,7 +40,7 @@ require_once __DIR__ . '/includes/header.php';
       <?= __('hero_cta_primary') ?> &rarr;
     </a>
     <a href="<?= base_url('auth/login.php') ?>" class="btn btn-secondary btn-lg">
-      <?= __('hero_cta_demo') ?>
+      <?= __('btn_sign_in') ?>
     </a>
   </div>
 
@@ -203,16 +203,16 @@ require_once __DIR__ . '/includes/header.php';
 </section>
 
 <!-- Footer Banner -->
-<footer style="background-color: var(--color-ink); color: #FFFFFF; padding: 60px 24px; text-align: center; margin-top: auto;">
-  <div style="max-width: 800px; margin: 0 auto;">
-    <h3 style="color: #FFFFFF; font-size: 2rem; margin-bottom: 14px;"><?= $is_ar ? 'جاهز لبدء تبادل مهاراتك اليوم؟' : 'Ready to start exchanging skills?' ?></h3>
-    <p style="color: var(--color-ink-faint); margin-bottom: 28px; font-size: 1.05rem;">
+<footer class="public-footer">
+  <div class="public-footer-inner">
+    <h3 class="public-footer-title"><?= $is_ar ? 'جاهز لبدء تبادل مهاراتك اليوم؟' : 'Ready to start exchanging skills?' ?></h3>
+    <p class="public-footer-subtitle">
       <?= $is_ar ? 'انضم إلى زملائك في الحرم الجامعي وشارك المعرفة مجاناً.' : 'Join your university peers on SkillSwap today.' ?>
     </p>
-    <a href="<?= base_url('auth/register.php') ?>" class="btn btn-teal btn-lg">
+    <a href="<?= base_url('auth/register.php') ?>" class="btn btn-teal btn-lg public-footer-cta">
       <?= __('hero_cta_primary') ?>
     </a>
-    <p style="margin-top: 40px; font-size: 0.82rem; color: var(--color-ink-faint); font-family: var(--font-mono);">
+    <p class="public-footer-copy">
       SkillSwap &bull; University Peer Skill Exchange Platform &bull; Built with PHP &amp; MySQL
     </p>
   </div>

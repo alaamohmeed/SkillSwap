@@ -37,11 +37,6 @@ require_once __DIR__ . '/../includes/header.php';
         <h1 class="page-title"><?= __('nav_find_matches') ?></h1>
       </div>
       <div class="topbar-right">
-        <!-- Language Switcher in App Topbar -->
-        <a href="?lang=<?= ($is_ar ? 'en' : 'ar') ?>" class="lang-switcher-btn">
-          🌐 <?= ($is_ar ? 'English 🇬🇧' : 'العربية 🇸🇦') ?>
-        </a>
-
         <a href="<?= base_url('student/profile.php') ?>" class="btn btn-secondary btn-sm">
           + <?= $is_ar ? 'إدارة مهاراتي' : 'Manage My Skills' ?>
         </a>

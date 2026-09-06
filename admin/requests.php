@@ -53,9 +53,6 @@ require_once __DIR__ . '/../includes/header.php';
         <h1 class="page-title"><?= __('nav_swap_audit') ?></h1>
       </div>
       <div class="topbar-right">
-        <a href="?lang=<?= ($is_ar ? 'en' : 'ar') ?>" class="lang-switcher-btn">
-          🌐 <?= ($is_ar ? 'English 🇬🇧' : 'العربية 🇸🇦') ?>
-        </a>
       </div>
     </header>
 
@@ -94,11 +91,11 @@ require_once __DIR__ . '/../includes/header.php';
                   <td style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--color-ink-muted);">#<?= $r['id'] ?></td>
                   <td>
                     <div style="font-weight: 800;"><?= e($r['sender_name']) ?></div>
-                    <div style="font-size: 0.75rem; color: var(--color-ink-faint);"><?= e($r['sender_email']) ?></div>
+                    <div class="user-email" dir="ltr" style="font-size: 0.75rem; color: var(--color-ink-faint);"><?= e($r['sender_email']) ?></div>
                   </td>
                   <td>
                     <div style="font-weight: 800;"><?= e($r['receiver_name']) ?></div>
-                    <div style="font-size: 0.75rem; color: var(--color-ink-faint);"><?= e($r['receiver_email']) ?></div>
+                    <div class="user-email" dir="ltr" style="font-size: 0.75rem; color: var(--color-ink-faint);"><?= e($r['receiver_email']) ?></div>
                   </td>
                   <td>
                     <div style="font-size: 0.85rem; color: var(--color-teal); font-weight: 700;"><?= $is_ar ? 'تدريس: ' : 'Teaches: ' ?><?= e($r['offered_skill']) ?></div>

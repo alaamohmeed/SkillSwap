@@ -98,7 +98,7 @@ require_once __DIR__ . '/../includes/header.php';
         <input type="password" name="password" id="password" class="form-control" placeholder="<?= $is_ar ? '٦ أحرف على الأقل' : 'At least 6 characters' ?>" required minlength="6">
       </div>
 
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+      <div class="grid-2-cols-responsive">
         <div class="form-group">
           <label class="form-label" for="university"><?= __('university_label') ?></label>
           <input type="text" name="university" id="university" class="form-control" placeholder="<?= $is_ar ? 'مثال: جامعة الملك سعود' : 'e.g. State University' ?>" required value="<?= e($_POST['university'] ?? '') ?>">

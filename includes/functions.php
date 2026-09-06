@@ -11,34 +11,60 @@ require_once __DIR__ . '/lang.php';
 
 /**
  * Base URL helper
+ * Reliably calculates the application base path across all deployment environments:
+ * - Hosted root domains (e.g. https://skillswap.alwaysdata.net/)
+ * - Localhost subfolders (e.g. http://localhost/SkillSwap/)
+ * - PHP built-in server (e.g. http://localhost:8000/)
  */
-function base_url($path = '') {
-    $scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME']));
-    // Normalize path to root of project
-    // If currently inside /auth, /student, /admin, /api, go up
-    $parts = explode('/', trim($scriptDir, '/'));
-    $projectFolder = '';
+function get_base_path() {
+    static $base_path = null;
+    if ($base_path !== null) {
+        return $base_path;
+    }
     
-    // Find 'SkilllSwap' or root folder in path
-    $rootIndex = false;
-    foreach ($parts as $idx => $part) {
-        if (strcasecmp($part, 'SkilllSwap') === 0 || strcasecmp($part, 'skillswap') === 0) {
-            $rootIndex = $idx;
-            break;
+    // Project root directory on filesystem
+    $projectRoot = str_replace('\\', '/', realpath(__DIR__ . '/..'));
+    
+    // Entry script on filesystem
+    $scriptFilename = '';
+    if (!empty($_SERVER['SCRIPT_FILENAME'])) {
+        $scriptFilename = str_replace('\\', '/', realpath($_SERVER['SCRIPT_FILENAME']) ?: str_replace('\\', '/', $_SERVER['SCRIPT_FILENAME']));
+    }
+    
+    if (!empty($scriptFilename) && !empty($projectRoot) && str_starts_with($scriptFilename, $projectRoot)) {
+        $relativeScript = substr($scriptFilename, strlen($projectRoot));
+        $relativeScript = '/' . ltrim($relativeScript, '/');
+        
+        $scriptName = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
+        
+        // If scriptName ends with relativeScript, strip it off to get the base web path
+        if (str_ends_with($scriptName, $relativeScript)) {
+            $base = substr($scriptName, 0, -strlen($relativeScript));
+            $base_path = rtrim($base, '/');
+            return $base_path;
         }
     }
     
-    if ($rootIndex !== false) {
-        $rootParts = array_slice($parts, 0, $rootIndex + 1);
-        $projectFolder = '/' . implode('/', $rootParts);
-    } else {
-        $projectFolder = '/' . ($parts[0] ?? '');
+    // Fallback if SCRIPT_FILENAME is not standard
+    $scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? ''));
+    $subdirs = ['/admin', '/student', '/auth', '/api', '/includes', '/config', '/assets'];
+    foreach ($subdirs as $sub) {
+        if (str_ends_with($scriptDir, $sub)) {
+            $scriptDir = substr($scriptDir, 0, -strlen($sub));
+            break;
+        }
     }
-    
-    $projectFolder = rtrim($projectFolder, '/');
+    $base_path = rtrim($scriptDir, '/');
+    return $base_path;
+}
+
+function base_url($path = '') {
+    $base = get_base_path();
     $path = ltrim($path, '/');
-    
-    return ($path !== '') ? ($projectFolder . '/' . $path) : ($projectFolder . '/');
+    if ($path === '') {
+        return $base ? ($base . '/') : '/';
+    }
+    return $base ? ($base . '/' . $path) : ('/' . $path);
 }
 
 /**

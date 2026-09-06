@@ -52,9 +52,9 @@ $role_filter = sanitize($_GET['role'] ?? 'all');
 $status_filter = sanitize($_GET['status'] ?? 'all');
 
 $query = "SELECT u.*,
-                 (SELECT COUNT(*) FROM user_skills_offered WHERE user_id = u.id) as offered_count,
-                 (SELECT COUNT(*) FROM user_skills_wanted WHERE user_id = u.id) as wanted_count,
-                 (SELECT COALESCE(ROUND(AVG(rating), 1), 5.0) FROM ratings WHERE rated_user_id = u.id) as avg_rating
+                (SELECT COUNT(*) FROM user_skills_offered WHERE user_id = u.id) as offered_count,
+                (SELECT COUNT(*) FROM user_skills_wanted WHERE user_id = u.id) as wanted_count,
+                (SELECT COALESCE(ROUND(AVG(rating), 1), 5.0) FROM ratings WHERE rated_user_id = u.id) as avg_rating
           FROM users u WHERE 1=1";
 $params = [];
 
@@ -95,16 +95,13 @@ require_once __DIR__ . '/../includes/header.php';
         <h1 class="page-title"><?= __('nav_user_directory') ?></h1>
       </div>
       <div class="topbar-right">
-        <a href="?lang=<?= ($is_ar ? 'en' : 'ar') ?>" class="lang-switcher-btn">
-          🌐 <?= ($is_ar ? 'English 🇬🇧' : 'العربية 🇸🇦') ?>
-        </a>
       </div>
     </header>
 
     <div class="content-wrapper">
       <!-- Search & Filters Bar -->
       <div class="card" style="padding: 20px 24px; margin-bottom: 28px;">
-        <form action="<?= base_url('admin/users.php') ?>" method="GET" style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center;">
+        <form action="<?= base_url('admin/users.php') ?>" method="GET" class="admin-filters-form">
           <div style="flex: 2; min-width: 240px;">
             <input type="text" name="q" class="form-control" placeholder="<?= $is_ar ? 'بحث بالاسم، البريد، التخصص، الجامعة...' : 'Search by name, email, major, university...' ?>" value="<?= e($search) ?>">
           </div>
@@ -164,7 +161,7 @@ require_once __DIR__ . '/../includes/header.php';
                       <img src="<?= get_avatar_url($u['profile_image']) ?>" alt="Avatar" style="width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--color-border);">
                       <div>
                         <div style="font-weight: 800; font-size: 0.98rem; color: var(--color-ink);"><?= e($u['full_name']) ?></div>
-                        <div style="font-size: 0.8rem; color: var(--color-ink-muted);"><?= e($u['email']) ?></div>
+                        <div class="user-email" dir="ltr" style="font-size: 0.8rem; color: var(--color-ink-muted);"><?= e($u['email']) ?></div>
                       </div>
                     </div>
                   </td>

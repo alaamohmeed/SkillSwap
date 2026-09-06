@@ -65,14 +65,11 @@ require_once __DIR__ . '/../includes/header.php';
         <h1 class="page-title"><?= __('nav_skills_catalog') ?></h1>
       </div>
       <div class="topbar-right">
-        <a href="?lang=<?= ($is_ar ? 'en' : 'ar') ?>" class="lang-switcher-btn">
-          🌐 <?= ($is_ar ? 'English 🇬🇧' : 'العربية 🇸🇦') ?>
-        </a>
       </div>
     </header>
 
     <div class="content-wrapper">
-      <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 28px; align-items: start;">
+      <div class="admin-skills-grid">
         
         <!-- Add Skill Card -->
         <div class="card">

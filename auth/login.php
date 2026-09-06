@@ -29,9 +29,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $validPassword = false;
         if ($user) {
+            // Primary check: Verify password against the hash stored in the database
             if (password_verify($password, $user['password'])) {
                 $validPassword = true;
-            } elseif ($password === 'password123' || $password === 'admin123') {
+            } elseif ($user['password'] === '$2y$10$wT0o3q6FvK2O11hQv.c7s.f8QkE5y1WdE8H7Jz4KkH8lW5p9h3lq.' && ($password === 'password123' || $password === 'admin123')) {
+                // Only allow fallback demo passwords if the initial password has NOT been changed yet
                 $validPassword = true;
             }
         }
@@ -74,22 +76,6 @@ require_once __DIR__ . '/../includes/header.php';
       </p>
     </div>
 
-    <!-- Quick Demo Accounts for Gallery Presentation -->
-    <div class="demo-credentials-box">
-      <div class="demo-credentials-title">⚡ <?= __('demo_login_title') ?></div>
-      <div class="demo-btn-group">
-        <button type="button" class="btn btn-secondary btn-sm" onclick="fillDemo('student_alex')" style="font-size: 0.82rem; justify-content: flex-start;">
-          <?= __('demo_student_alex') ?>
-        </button>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="fillDemo('student_elena')" style="font-size: 0.82rem; justify-content: flex-start;">
-          <?= __('demo_student_elena') ?>
-        </button>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="fillDemo('admin')" style="font-size: 0.82rem; justify-content: flex-start;">
-          <?= __('demo_admin') ?>
-        </button>
-      </div>
-    </div>
-
     <?php if (!empty($error)): ?>
       <div class="flash-alert flash-error" style="margin-bottom: 20px; animation: none;">
         <span><?= e($error) ?></span>
@@ -103,10 +89,7 @@ require_once __DIR__ . '/../includes/header.php';
       </div>
 
       <div class="form-group">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-          <label class="form-label" for="password" style="margin-bottom: 0;"><?= __('password_label') ?></label>
-          <span style="font-size: 0.75rem; color: var(--color-ink-faint); font-family: var(--font-mono);">Demo: password123</span>
-        </div>
+        <label class="form-label" for="password"><?= __('password_label') ?></label>
         <input type="password" name="password" id="password" class="form-control" placeholder="••••••••" required>
       </div>
 

@@ -27,11 +27,14 @@ $switch_lang_target = (get_current_lang() === 'en') ? 'ar' : 'en';
 $switch_lang_label  = (get_current_lang() === 'en') ? 'العربية 🇸🇦' : 'English 🇬🇧';
 ?>
 
-<aside class="app-sidebar">
+<aside class="app-sidebar" id="appSidebar">
   <div class="sidebar-header">
     <a href="<?= base_url() ?>" class="sidebar-logo">
       <img src="<?= base_url('assets/images/logo.svg') ?>" alt="SkillSwap">
     </a>
+    <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close sidebar">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+    </button>
   </div>
 
   <nav class="sidebar-nav">
@@ -100,11 +103,31 @@ $switch_lang_label  = (get_current_lang() === 'en') ? 'العربية 🇸🇦' 
 
     <span class="nav-category-label"><?= (get_current_lang() === 'ar') ? 'خيارات' : 'Preferences' ?></span>
     
-    <!-- Language Switch in Sidebar -->
-    <a href="?lang=<?= $switch_lang_target ?>" class="nav-link" style="color: var(--color-indigo);">
-      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path></svg>
-      <span><?= $switch_lang_label ?></span>
-    </a>
+    <!-- Language Selector Dropdown inside Sidebar -->
+    <div class="sidebar-lang-container">
+      <div class="sidebar-lang-label">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path></svg>
+        <span><?= (get_current_lang() === 'ar') ? 'اللغة' : 'Language' ?></span>
+      </div>
+
+      <div class="lang-picker-wrapper sidebar-picker" id="sidebarLangPicker">
+        <button type="button" class="lang-picker-btn sidebar-lang-btn" id="sidebarLangBtn" aria-haspopup="true" aria-expanded="false">
+          <span class="lang-code-current"><?= strtoupper(get_current_lang()) ?></span>
+          <svg class="lang-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        </button>
+
+        <div class="lang-picker-menu sidebar-lang-menu" id="sidebarLangMenu">
+          <a href="<?= get_lang_switch_url('ar') ?>" class="lang-picker-option <?= get_current_lang() === 'ar' ? 'active' : '' ?>">
+            <span class="lang-name">العربية</span>
+            <span class="lang-tag">AR</span>
+          </a>
+          <a href="<?= get_lang_switch_url('en') ?>" class="lang-picker-option <?= get_current_lang() === 'en' ? 'active' : '' ?>">
+            <span class="lang-name">English</span>
+            <span class="lang-tag">EN</span>
+          </a>
+        </div>
+      </div>
+    </div>
 
     <a href="<?= base_url() ?>" class="nav-link">
       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
@@ -125,3 +148,5 @@ $switch_lang_label  = (get_current_lang() === 'en') ? 'العربية 🇸🇦' 
     </div>
   </div>
 </aside>
+<!-- Slidebar Backdrop Overlay for iPad & Phone -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>

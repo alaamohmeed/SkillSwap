@@ -72,15 +72,12 @@ require_once __DIR__ . '/../includes/header.php';
         <h1 class="page-title"><?= __('nav_reports_reviews') ?></h1>
       </div>
       <div class="topbar-right">
-        <a href="?lang=<?= ($is_ar ? 'en' : 'ar') ?>" class="lang-switcher-btn">
-          🌐 <?= ($is_ar ? 'English 🇬🇧' : 'العربية 🇸🇦') ?>
-        </a>
       </div>
     </header>
 
     <div class="content-wrapper">
       <!-- Ratings Breakdown Row -->
-      <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 28px;">
+      <div class="ratings-breakdown-grid">
         <?php for ($i = 5; $i >= 1; $i--): ?>
           <a href="<?= base_url('admin/reports.php?rating=' . $i) ?>" style="text-decoration: none;">
             <div class="card" style="margin-bottom: 0; padding: 16px; text-align: center; border: 1px solid <?= ($rating_filter === $i) ? 'var(--color-indigo)' : 'var(--color-border)' ?>; box-shadow: var(--shadow-sm);">

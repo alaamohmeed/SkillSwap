@@ -42,6 +42,12 @@ function is_rtl() {
     return get_current_lang() === 'ar';
 }
 
+function get_lang_switch_url($target_lang) {
+    $params = $_GET;
+    $params['lang'] = $target_lang;
+    return '?' . http_build_query($params);
+}
+
 /**
  * Translations Dictionary
  */
@@ -342,47 +348,6 @@ $GLOBALS['translations'] = [
         'ar' => 'مكتملة'
     ],
 
-    // Auth & Demo
-    'demo_login_title' => [
-        'en' => '⚡ Quick 1-Click Demo Login (Presentation Mode)',
-        'ar' => '⚡ تسجيل دخول تجريبي بنقرة واحدة (لوضع العرض)'
-    ],
-    'demo_student_alex' => [
-        'en' => '👤 Student (Alex - Computer Science)',
-        'ar' => '👤 طالب (أليكس - علوم حاسب)'
-    ],
-    'demo_student_elena' => [
-        'en' => '🎨 Student (Elena - Design & Arts)',
-        'ar' => '🎨 طالبة (إلينا - تصميم وفنون)'
-    ],
-    'demo_admin' => [
-        'en' => '🛡️ Admin Account',
-        'ar' => '🛡️ حساب المدير'
-    ],
-    'email_label' => [
-        'en' => 'University Email',
-        'ar' => 'البريد الإلكتروني الجامعي'
-    ],
-    'password_label' => [
-        'en' => 'Password',
-        'ar' => 'كلمة المرور'
-    ],
-    'full_name_label' => [
-        'en' => 'Full Name',
-        'ar' => 'الاسم الكامل'
-    ],
-    'university_label' => [
-        'en' => 'University / College',
-        'ar' => 'الجامعة / الكلية'
-    ],
-    'major_label' => [
-        'en' => 'Major / Program',
-        'ar' => 'التخصص الدراسي'
-    ],
-    'bio_label' => [
-        'en' => 'Short Bio & Study Goals',
-        'ar' => 'نبذة تعريفية وأهداف التعلم'
-    ],
 
     // Admin Dashboard
     'admin_overview' => [
@@ -404,6 +369,31 @@ $GLOBALS['translations'] = [
     'system_audit_trail' => [
         'en' => 'System Audit Trail',
         'ar' => 'سجل النشاط الإداري'
+    ],
+    // Form Labels (Auth & Profile)
+    'full_name_label' => [
+        'en' => 'Full Name',
+        'ar' => 'الاسم الكامل'
+    ],
+    'email_label' => [
+        'en' => 'Email Address',
+        'ar' => 'البريد الإلكتروني'
+    ],
+    'password_label' => [
+        'en' => 'Password',
+        'ar' => 'كلمة المرور'
+    ],
+    'university_label' => [
+        'en' => 'University / College',
+        'ar' => 'الجامعة / الكلية'
+    ],
+    'major_label' => [
+        'en' => 'Major / Field of Study',
+        'ar' => 'التخصص الدراسي'
+    ],
+    'bio_label' => [
+        'en' => 'Bio / About You',
+        'ar' => 'نبذة تعريفية'
     ]
 ];
 

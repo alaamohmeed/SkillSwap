@@ -154,11 +154,6 @@ require_once __DIR__ . '/../includes/header.php';
         <h1 class="page-title"><?= __('nav_my_skills') ?></h1>
       </div>
       <div class="topbar-right">
-        <!-- Language Switcher in App Topbar -->
-        <a href="?lang=<?= ($is_ar ? 'en' : 'ar') ?>" class="lang-switcher-btn">
-          🌐 <?= ($is_ar ? 'English 🇬🇧' : 'العربية 🇸🇦') ?>
-        </a>
-
         <a href="<?= base_url('student/dashboard.php') ?>" class="btn btn-teal btn-sm">
           <?= $is_ar ? 'استعراض المطابقات &larr;' : 'View Matches &rarr;' ?>
         </a>
@@ -166,7 +161,7 @@ require_once __DIR__ . '/../includes/header.php';
     </header>
 
     <div class="content-wrapper">
-      <div style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 28px; align-items: start;">
+      <div class="profile-layout-grid">
         
         <!-- Left: Student Info Card & Photo Upload -->
         <div class="card">
@@ -197,7 +192,7 @@ require_once __DIR__ . '/../includes/header.php';
                 </button>
               </div>
 
-              <span class="badge badge-teal" style="font-size: 0.82rem;"><?= e($user['email']) ?></span>
+              <span class="badge badge-teal user-email" dir="ltr" style="font-size: 0.82rem; unicode-bidi: isolate;"><?= e($user['email']) ?></span>
             </div>
 
             <div class="form-group">
@@ -259,28 +254,37 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
 
             <!-- Add Offered Skill Form -->
-            <form action="<?= base_url('student/profile.php') ?>" method="POST" style="background: var(--color-bg-subtle); padding: 18px; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
+            <form action="<?= base_url('student/profile.php') ?>" method="POST" class="skill-add-container">
               <input type="hidden" name="action" value="add_offered_skill">
-              <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 10px; color: var(--color-teal);">
-                + <?= $is_ar ? 'إضافة مهارة للتدريس والمشاركة' : 'Add Skill to Teach' ?>
+              <div class="skill-add-header">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                <span><?= $is_ar ? 'إضافة مهارة إلى قائمة التدريس' : 'Add Skill to Teach' ?></span>
               </div>
-              <div style="display: grid; grid-template-columns: 2fr 1.2fr auto; gap: 10px;">
-                <select name="skill_id" class="form-control form-select" required>
-                  <option value="">-- <?= $is_ar ? 'اختر المهارة' : 'Choose Skill' ?> --</option>
-                  <?php foreach ($all_skills as $s): ?>
-                    <?php if (!in_array($s['id'], $offered_skill_ids)): ?>
-                      <option value="<?= $s['id'] ?>"><?= e($s['name']) ?> (<?= e($s['category']) ?>)</option>
-                    <?php endif; ?>
-                  <?php endforeach; ?>
-                </select>
+              <div class="skill-add-form-row">
+                <div class="skill-input-group skill-select-grow">
+                  <label class="form-label" for="offered_skill_select"><?= $is_ar ? 'المهارة' : 'Skill' ?></label>
+                  <select name="skill_id" id="offered_skill_select" class="form-control form-select skill-select-field custom-dropdown-select" required>
+                    <option value="">-- <?= $is_ar ? 'اختر المهارة' : 'Choose Skill' ?> --</option>
+                    <?php foreach ($all_skills as $s): ?>
+                      <?php if (!in_array($s['id'], $offered_skill_ids)): ?>
+                        <option value="<?= $s['id'] ?>" dir="ltr"><?= e($s['name']) ?> (<?= e($s['category']) ?>)</option>
+                      <?php endif; ?>
+                    <?php endforeach; ?>
+                  </select>
+                </div>
 
-                <select name="level" class="form-control form-select" required>
-                  <option value="beginner"><?= __('proficiency_beginner') ?></option>
-                  <option value="intermediate" selected><?= __('proficiency_intermediate') ?></option>
-                  <option value="advanced"><?= __('proficiency_advanced') ?></option>
-                </select>
+                <div class="skill-input-group skill-level-group">
+                  <label class="form-label" for="offered_level_select"><?= $is_ar ? 'المستوى' : 'Level' ?></label>
+                  <select name="level" id="offered_level_select" class="form-control form-select custom-dropdown-select" required>
+                    <option value="beginner"><?= __('proficiency_beginner') ?></option>
+                    <option value="intermediate" selected><?= __('proficiency_intermediate') ?></option>
+                    <option value="advanced"><?= __('proficiency_advanced') ?></option>
+                  </select>
+                </div>
 
-                <button type="submit" class="btn btn-teal btn-sm"><?= $is_ar ? 'إضافة' : 'Add' ?></button>
+                <div class="skill-input-group skill-action-btn-group">
+                  <button type="submit" class="btn btn-teal skill-action-btn"><?= $is_ar ? '+ إضافة' : '+ Add' ?></button>
+                </div>
               </div>
             </form>
           </div>
@@ -315,22 +319,28 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
 
             <!-- Add Wanted Skill Form -->
-            <form action="<?= base_url('student/profile.php') ?>" method="POST" style="background: var(--color-bg-subtle); padding: 18px; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
+            <form action="<?= base_url('student/profile.php') ?>" method="POST" class="skill-add-container">
               <input type="hidden" name="action" value="add_wanted_skill">
-              <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 10px; color: var(--color-amber);">
-                + <?= $is_ar ? 'إضافة مهارة إلى قائمة التعلم' : 'Add Skill to Learn' ?>
+              <div class="skill-add-header" style="color: var(--color-amber);">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                <span><?= $is_ar ? 'إضافة مهارة إلى قائمة التعلم' : 'Add Skill to Learn' ?></span>
               </div>
-              <div style="display: grid; grid-template-columns: 1fr auto; gap: 10px;">
-                <select name="skill_id" class="form-control form-select" required>
-                  <option value="">-- <?= $is_ar ? 'اختر المهارة المطلوبة' : 'Choose Skill to Learn' ?> --</option>
-                  <?php foreach ($all_skills as $s): ?>
-                    <?php if (!in_array($s['id'], $wanted_skill_ids)): ?>
-                      <option value="<?= $s['id'] ?>"><?= e($s['name']) ?> (<?= e($s['category']) ?>)</option>
-                    <?php endif; ?>
-                  <?php endforeach; ?>
-                </select>
+              <div class="skill-add-form-row skill-wanted-row">
+                <div class="skill-input-group skill-select-grow">
+                  <label class="form-label" for="wanted_skill_select"><?= $is_ar ? 'المهارة المطلوبة' : 'Wanted Skill' ?></label>
+                  <select name="skill_id" id="wanted_skill_select" class="form-control form-select skill-select-field custom-dropdown-select" required>
+                    <option value="">-- <?= $is_ar ? 'اختر المهارة المطلوبة' : 'Choose Skill to Learn' ?> --</option>
+                    <?php foreach ($all_skills as $s): ?>
+                      <?php if (!in_array($s['id'], $wanted_skill_ids)): ?>
+                        <option value="<?= $s['id'] ?>" dir="ltr"><?= e($s['name']) ?> (<?= e($s['category']) ?>)</option>
+                      <?php endif; ?>
+                    <?php endforeach; ?>
+                  </select>
+                </div>
 
-                <button type="submit" class="btn btn-amber btn-sm"><?= $is_ar ? 'إضافة هدف' : 'Add Goal' ?></button>
+                <div class="skill-input-group skill-action-btn-group">
+                  <button type="submit" class="btn btn-amber skill-action-btn"><?= $is_ar ? '+ إضافة هدف' : '+ Add Goal' ?></button>
+                </div>
               </div>
             </form>
           </div>
@@ -342,18 +352,26 @@ require_once __DIR__ . '/../includes/header.php';
                 💡 <?= __('add_custom_skill') ?>
               </h2>
             </div>
-            <form action="<?= base_url('student/profile.php') ?>" method="POST">
+            <form action="<?= base_url('student/profile.php') ?>" method="POST" class="skill-add-container" style="margin-top: 0;">
               <input type="hidden" name="action" value="suggest_new_skill">
-              <div style="display: grid; grid-template-columns: 2fr 1.5fr auto; gap: 10px;">
-                <input type="text" name="skill_name" class="form-control" placeholder="<?= $is_ar ? 'اسم المهارة مثلاً Flutter' : 'e.g. Flutter Mobile Dev' ?>" required>
-                <select name="category" class="form-control form-select" required>
-                  <option value="">-- <?= $is_ar ? 'التصنيف' : 'Category' ?> --</option>
-                  <?php foreach ($categories as $cat): ?>
-                    <option value="<?= e($cat) ?>"><?= e($cat) ?></option>
-                  <?php endforeach; ?>
-                  <option value="General & Other"><?= $is_ar ? 'عام وأخرى' : 'General & Other' ?></option>
-                </select>
-                <button type="submit" class="btn btn-primary btn-sm"><?= $is_ar ? 'إنشاء وإدراج' : 'Create & List' ?></button>
+              <div class="skill-add-form-row">
+                <div class="skill-input-group skill-select-grow">
+                  <label class="form-label" for="suggest_skill_name"><?= $is_ar ? 'اسم المهارة' : 'Skill Name' ?></label>
+                  <input type="text" name="skill_name" id="suggest_skill_name" class="form-control" placeholder="<?= $is_ar ? 'مثال: Flutter Mobile Dev' : 'e.g. Flutter Mobile Dev' ?>" required>
+                </div>
+                <div class="skill-input-group skill-level-group">
+                  <label class="form-label" for="suggest_category"><?= $is_ar ? 'التصنيف' : 'Category' ?></label>
+                  <select name="category" id="suggest_category" class="form-control form-select custom-dropdown-select" required>
+                    <option value="">-- <?= $is_ar ? 'التصنيف' : 'Category' ?> --</option>
+                    <?php foreach ($categories as $cat): ?>
+                      <option value="<?= e($cat) ?>"><?= e($cat) ?></option>
+                    <?php endforeach; ?>
+                    <option value="General & Other"><?= $is_ar ? 'عام وأخرى' : 'General & Other' ?></option>
+                  </select>
+                </div>
+                <div class="skill-input-group skill-action-btn-group">
+                  <button type="submit" class="btn btn-primary skill-action-btn"><?= $is_ar ? '+ إدراج' : '+ List' ?></button>
+                </div>
               </div>
             </form>
           </div>

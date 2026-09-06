@@ -1,6 +1,17 @@
-# Environment & IDE
+# User uploaded files
+assets/images/uploads/
+
+# Logs
+*.log
+*.tmp
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# IDE files
 .vscode/
 .idea/
-*.log
-.DS_Store
-Thumbs.db
+*.swp
+*.swo
